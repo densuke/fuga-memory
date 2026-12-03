@@ -52,7 +52,8 @@ class RuriEncoder:
             return export_and_cache(model_name, cache_dir)
         except Exception as exc:
             logger.warning("ONNXキャッシュ作成失敗。直接ロードにフォールバック: %s", exc)
-            return SentenceTransformer(model_name, backend="onnx")
+            model: SentenceTransformer = SentenceTransformer(model_name, backend="onnx")
+            return model
 
     @property
     def model_name(self) -> str:

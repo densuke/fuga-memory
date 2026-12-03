@@ -60,7 +60,7 @@ def export_and_cache(model_name: str, cache_dir: Path) -> SentenceTransformer:
         Exception: モデルのダウンロードやエクスポートに失敗した場合
     """
     cache_dir.mkdir(parents=True, exist_ok=True)
-    model = SentenceTransformer(model_name, backend="onnx")
+    model: SentenceTransformer = SentenceTransformer(model_name, backend="onnx")
     model.save(str(cache_dir))
     return model
 
@@ -74,4 +74,5 @@ def load_cached_model(cache_dir: Path) -> SentenceTransformer:
     Returns:
         ONNX バックエンドで初期化済みの SentenceTransformer。
     """
-    return SentenceTransformer(str(cache_dir), backend="onnx")
+    model: SentenceTransformer = SentenceTransformer(str(cache_dir), backend="onnx")
+    return model
